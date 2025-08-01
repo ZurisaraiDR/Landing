@@ -1,0 +1,41 @@
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <div class="container-logo" [class.scrolled]="isScrolled">
+      <div class="container-img">
+        <img src="assets/public/miNetworking.logo.png" alt="mi networking" />
+      </div>
+      <p class="container-text">Networking</p>
+    </div>
+
+    <nav class="nav" #navContainer>
+      <ul class="nav-list" [class.active]="isMenuOpen">
+        <li class="nav-item" 
+            *ngFor="let section of sections" 
+            [attr.data-section]="section.id"
+            [class.active]="activeSection === section.id">
+          <a (click)="scrollTo(section.id); $event.preventDefault()">{{ section.name }}</a>
+        </li>
+        <!-- Botón login solo visible en móvil -->
+        <li class="nav-item mobile-only">
+        <!-- <li class="nav-item mobile-btn mobile-only"> -->
+          <app-login-btn></app-login-btn>
+        </li>
+      </ul>
+
+      <!-- Indicador visual -->
+      <div class="nav-indicator" [ngStyle]="{
+        'left': indicatorPosition.left,
+        'width': indicatorPosition.width
+      }"></div>
+    </nav>
+
+    <!-- Botón login solo visible en escritorio -->
+    <div class="desktop-only">
+      <app-login-btn></app-login-btn>
+    </div>
+
+    <div class="btn-menu" (click)="toggleMenu()">
+      <i [class]="menuIcon" id="menu-icon"></i>
+    </div>
+  </div>
+</header>
